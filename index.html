@@ -75,4 +75,27 @@
                 return;
             }
 
-           
+            const urlapi = `https://api.weatherapi.com/v1/current.json?key=${API_KEY}&q=${lokasiInput}&aqi=no`;
+
+            $.ajax({
+                url: urlapi,
+                method: "GET",
+                success: function(data){
+                    console.log(data);
+
+                    $("#lokasi").text(data.location.name);
+                    $("#negara").text(data.location.country);
+                    $("#provinsi").text(data.location.region);
+                    $("#kecamatan").text(data.location.tz_id);
+                    $("#suhu").text(data.current.temp_c);
+                    $("#longitude").text(data.location.lon);
+                    $("#latitude").text(data.location.lat);
+                },
+                error: function(){
+                    alert("Data tidak ditemukan. Periksa kembali nama kota yang kamu masukkan.");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
